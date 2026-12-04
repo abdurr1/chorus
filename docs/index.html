@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chorus — one screen, everyone's ears</title>
+<meta name="description" content="Chorus routes one Windows audio session to up to eight outputs at once — headphones, DACs, HDMI, Bluetooth — each with its own gain, pan, 10-band EQ and millisecond offset. Free, MIT licensed." />
+<meta property="og:title" content="Chorus — one screen, everyone's ears" />
+<meta property="og:description" content="Multi-output audio router for Windows. Eight sinks at once, each with its own EQ, gain and millisecond sync." />
+<meta property="og:image" content="screenshots/01-landing.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    Chorus
+  </a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#screens">Screens</a>
+    <a href="#limits">Limits</a>
+    <a class="ghost" href="https://github.com/abdurr1/chorus" rel="noopener">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <p class="eyebrow">Windows 10 / 11 · v1.0.0 · MIT licensed</p>
+    <h1>One screen.<br />Everyone's ears.</h1>
+    <p class="lede">
+      Chorus sends the same audio to every headphone, DAC, soundbar and HDMI sink at once — and gives each
+      output its own gain, pan, 10-band EQ and millisecond offset, so the second pair of Bluetooth buds
+      stops trailing the picture.
+    </p>
+
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/abdurr1/chorus/releases/download/v1.0.0/Chorus-Setup-1.0.0.exe">
+        <span>Download installer</span>
+        <small>78 MB · Windows x64</small>
+      </a>
+      <a class="btn" href="https://github.com/abdurr1/chorus/releases/download/v1.0.0/Chorus-Portable-1.0.0.exe">
+        <span>Portable .exe</span>
+        <small>78 MB · no install</small>
+      </a>
+    </div>
+    <p class="fineprint">
+      Free and open source. Unsigned build — SmartScreen will ask, choose <em>More info → Run anyway</em>.
+      <a href="https://github.com/abdurr1/chorus/releases/tag/v1.0.0">Checksums &amp; release notes</a>.
+    </p>
+
+    <figure class="shot hero-shot">
+      <img src="screenshots/01-landing.png" width="1440" height="875" alt="Chorus landing screen: a live-session card listing eight outputs, with transport and profile controls." />
+    </figure>
+  </section>
+
+  <section id="features">
+    <h2>What it actually does</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Eight outputs at once</h3>
+        <p>Bluetooth, USB DACs, HDMI, 3.5 mm — each one independently enabled, muted, panned and gained. The list comes from the operating system, and hot-plug rescans without dropping the others.</p>
+      </article>
+      <article class="card">
+        <h3>A 10-band EQ per device</h3>
+        <p>±12 dB on every band, applied per output rather than globally: tame the boomy soundbar while the open-back headphones stay flat. Nine presets, plus copy-to-all when you do want them matched.</p>
+      </article>
+      <article class="card">
+        <h3>Millisecond sync offsets</h3>
+        <p>Nudge any sink between 0 and 250 ms. Two Bluetooth pairs and a wired set will line up instead of smearing the dialogue.</p>
+      </article>
+      <article class="card">
+        <h3>Measured, not guessed</h3>
+        <p>Calibration plays a click, listens on your microphone and measures the real round-trip offset for that output, then writes the number in.</p>
+      </article>
+      <article class="card">
+        <h3>Record the master bus</h3>
+        <p>Capture the mastered mix — after EQ, pan and voice processing — to a clip you can drop straight into an editor.</p>
+      </article>
+      <article class="card">
+        <h3>Live voice rack</h3>
+        <p>Granular pitch shift, formant and ring modulation on the mic source, with the latency cost of each stage shown as you add it.</p>
+      </article>
+      <article class="card">
+        <h3>Profiles on a hotkey</h3>
+        <p>Movie Night, Late-Night Gaming, Focus Work, Party Mode, Two-Player Splitscreen. Recall them with <code>Ctrl+Alt+1…5</code> even while another app has focus. Export and import as JSON.</p>
+      </article>
+      <article class="card">
+        <h3>Diagnostics that help</h3>
+        <p>Engine sample rate, per-output state, graphs and CPU, with a copyable report — the thing you paste when something misbehaves instead of describing it.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="screens">
+    <h2>Inside the studio</h2>
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/02-mixer.png" width="1440" height="875" loading="lazy" alt="Mixer screen: sources on the left with A–F routing buttons, master bus with spectrum and waveform, live output strip along the bottom." />
+        <figcaption><strong>Mixer.</strong> Sources, A–F routing, master bus and the live output strip in one view.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/03-equalizer.png" width="1440" height="875" loading="lazy" alt="Equalizer screen: a ten-band curve with presets in a grid beside it." />
+        <figcaption><strong>Equalizer.</strong> A curve per device, presets next to it, copy-to-all when you mean it.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/04-devices.png" width="1440" height="875" loading="lazy" alt="Devices screen: six real sinks with routed or idle chips, a discovered list and per-device controls." />
+        <figcaption><strong>Devices.</strong> Every sink Windows reports, marked <code>routed</code>, <code>silent</code> or <code>idle</code>, with test and calibrate per device.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/05-bridge.png" width="1440" height="875" loading="lazy" alt="Bridge screen: pairing preview badge, VB-Cable setup card and a checklist." />
+        <figcaption><strong>Bridge.</strong> Blending a second machine in — clearly labelled a preview, with the virtual-cable route spelled out below.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>Get Chorus</h2>
+    <div class="downloads">
+      <a class="dl" href="https://github.com/abdurr1/chorus/releases/download/v1.0.0/Chorus-Setup-1.0.0.exe">
+        <span class="dl-name">Chorus-Setup-1.0.0.exe</span>
+        <span class="dl-meta">NSIS installer · per-user · desktop &amp; Start menu shortcuts · 78 MB</span>
+      </a>
+      <a class="dl" href="https://github.com/abdurr1/chorus/releases/download/v1.0.0/Chorus-Portable-1.0.0.exe">
+        <span class="dl-name">Chorus-Portable-1.0.0.exe</span>
+        <span class="dl-meta">Single executable · nothing installed · run from anywhere · 78 MB</span>
+      </a>
+      <a class="dl quiet" href="https://github.com/abdurr1/chorus/releases/tag/v1.0.0">
+        <span class="dl-name">Release page</span>
+        <span class="dl-meta">SHA-256 checksums, notes and future versions</span>
+      </a>
+    </div>
+    <p class="fineprint">
+      Runs entirely on your machine: no account, no telemetry, nothing leaves the device. Source is on
+      <a href="https://github.com/abdurr1/chorus" rel="noopener">GitHub</a> — <code>npm install &amp;&amp; npm run dev</code> to hack on it.
+    </p>
+  </section>
+
+  <section id="limits">
+    <h2>What it doesn't do yet</h2>
+    <ul class="limits">
+      <li><strong>Per-app capture</strong> isn't isolated. Web Audio can only take a system loopback source; pulling one process out of the mix needs WASAPI process loopback.</li>
+      <li><strong>Bridge</strong> is a labelled preview — there is no peer transport wired yet.</li>
+      <li><strong>Builds are unsigned</strong> with no auto-update feed, so Windows will warn once on first run.</li>
+      <li><strong>Bluetooth latency</strong> from the headset itself can't be removed; Chorus aligns what it can measure.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <span>Chorus v1.0.0 · MIT · built with Electron, React and a single Web Audio graph</span>
+  <a href="https://github.com/abdurr1/chorus" rel="noopener">github.com/abdurr1/chorus</a>
+</footer>
+</body>
+</html>

@@ -4,6 +4,8 @@
 
 Runs as a web app and as a Windows desktop app (Vite + React + TypeScript, packaged with Electron).
 
+**Download (Windows 10/11, x64):** [installer](https://github.com/abdurr1/chorus/releases/download/v1.0.0/Chorus-Setup-1.0.0.exe) · [portable .exe](https://github.com/abdurr1/chorus/releases/download/v1.0.0/Chorus-Portable-1.0.0.exe) — or see the [landing page](https://abdurr1.github.io/chorus/). Builds are unsigned, so SmartScreen warns once.
+
 ![Chorus landing page](docs/screenshots/01-landing.png)
 
 ## What it does
