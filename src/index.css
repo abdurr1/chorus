@@ -1,0 +1,411 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-ink-950: #141210;
+  --color-ink-900: #1a1815;
+  --color-ink-850: #1e1b17;
+  --color-ink-800: #24211c;
+  --color-ink-700: #2c2823;
+  --color-mist-400: #9a9387;
+  --color-mist-300: #b8b1a4;
+}
+
+:root {
+  --accent: #e8a33d;
+  --glass-tint: 236 231 221;
+  --glass-alpha: 0.07;
+  --glass-blur: 22px;
+  --glass-saturation: 1.5;
+  --glass-radius: 14px;
+  --glass-edge: 255 255 255 / 0.10;
+  --glass-shadow: 0 12px 32px rgb(0 0 0 / 0.32), 0 2px 8px rgb(0 0 0 / 0.18);
+  --glass-highlight: linear-gradient(150deg, rgb(255 255 255 / 0.16), transparent 46%);
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
+  color-scheme: dark;
+}
+
+* {
+  border-color: #2a2621;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html {
+  background: #141210;
+}
+
+body {
+  margin: 0;
+  background: transparent;
+  color: #ece7dd;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- ambient liquid field (sits behind every screen) ----------
+   No blur filter here on purpose: a viewport-sized filtered layer has to be
+   re-rasterised as it moves, which steals GPU from the audio visuals. The
+   radial stops are already soft, so the field looks the same without it, and
+   the drift is translate-only (a compositor transform, no repaint). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -4vmax;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(38vmax 38vmax at 16% 10%, rgb(232 163 61 / 0.20), transparent 62%),
+    radial-gradient(30vmax 30vmax at 84% 6%, rgb(106 156 255 / 0.13), transparent 60%),
+    radial-gradient(44vmax 44vmax at 68% 92%, rgb(232 163 61 / 0.11), transparent 66%),
+    radial-gradient(34vmax 34vmax at 6% 86%, rgb(96 220 190 / 0.09), transparent 62%),
+    radial-gradient(24vmax 24vmax at 46% 44%, rgb(255 255 255 / 0.045), transparent 62%);
+  animation: liquid-drift 44s var(--ease-fluid) infinite alternate;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes liquid-drift {
+  from { transform: translate3d(-1.2%, -0.8%, 0); }
+  to { transform: translate3d(1%, 1.2%, 0); }
+}
+
+/* While the session is running the backdrop holds still: the field and its
+   colour are unchanged, it just stops asking the GPU for frames that the
+   meters and analysers need more. */
+html.engine-live body::before {
+  animation-play-state: paused;
+}
+
+/* desktop shell: let Windows 11 mica read through the backdrop */
+.is-electron body {
+  background: rgb(18 16 14 / 0.78);
+}
+.is-electron #root {
+  animation: window-in 0.55s var(--ease-fluid) both;
+}
+
+@keyframes window-in {
+  from { opacity: 0; transform: scale(0.994); }
+  to { opacity: 1; transform: none; }
+}
+
+::selection {
+  background: var(--accent);
+  color: #17140f;
+}
+
+/* ---------- scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(236 231 221 / 0.14);
+  border-radius: 2px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(236 231 221 / 0.24);
+  background-clip: content-box;
+}
+
+/* ---------- surfaces ---------- */
+@utility panel {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.055), rgb(255 255 255 / 0.012) 42%, rgb(255 255 255 / 0.03)),
+    rgb(27 25 22 / 0.5);
+  border: 1px solid rgb(255 255 255 / 0.09);
+  box-shadow:
+    0 16px 40px -22px rgb(0 0 0 / 0.75),
+    inset 0 1px 0 rgb(255 255 255 / 0.09),
+    inset 0 -1px 0 rgb(0 0 0 / 0.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  backdrop-filter: blur(18px) saturate(1.35);
+}
+
+/* ---------- liquid glass (floating controls / navigation only) ---------- */
+@utility glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--glass-radius);
+  background:
+    linear-gradient(150deg, rgb(255 255 255 / 0.085), rgb(255 255 255 / 0.012) 44%, rgb(255 255 255 / 0.045)),
+    rgb(var(--glass-tint) / var(--glass-alpha));
+  border: 1px solid var(--glass-edge);
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.4);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation));
+}
+
+/* floating chrome gets a deeper, darker pane so text stays crisp over the field */
+@utility glass-strong {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    linear-gradient(155deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.008) 46%, rgb(255 255 255 / 0.04)),
+    rgb(22 19 16 / 0.62);
+  border: 1px solid rgb(255 255 255 / 0.11);
+  box-shadow:
+    0 24px 60px -26px rgb(0 0 0 / 0.85),
+    0 2px 10px rgb(0 0 0 / 0.3),
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    inset 0 -1px 0 rgb(0 0 0 / 0.4);
+  -webkit-backdrop-filter: blur(34px) saturate(1.6);
+  backdrop-filter: blur(34px) saturate(1.6);
+}
+
+/* slow specular sweep across every glass surface */
+.glass::before,
+.glass-strong::before {
+  content: "";
+  position: absolute;
+  inset: -40% -30%;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 32%,
+    rgb(255 255 255 / 0.10) 46%,
+    rgb(255 255 255 / 0.02) 52%,
+    transparent 64%
+  );
+  transform: translateX(-38%);
+  animation: sheen 11s ease-in-out infinite;
+}
+
+/* bright hairline along the bottom lip, like a glass edge catching light */
+.glass::after,
+.glass-strong::after {
+  content: "";
+  position: absolute;
+  inset: auto 8% -1px 8%;
+  height: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  opacity: 0.55;
+}
+
+@keyframes sheen {
+  0%, 100% { transform: translateX(-38%); opacity: 0.5; }
+  45% { transform: translateX(38%); opacity: 0.95; }
+}
+
+/* ---------- motion primitives ---------- */
+@keyframes view-in {
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.997); filter: blur(3px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@utility view-in {
+  animation: view-in 0.48s var(--ease-fluid) both;
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.96); filter: blur(6px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+@utility pop-in {
+  animation: pop-in 0.36s var(--ease-spring) both;
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: none; }
+}
+
+@utility rise-in {
+  animation: rise-in 0.5s var(--ease-fluid) both;
+}
+
+@keyframes toast-in {
+  0% { opacity: 0; transform: translate3d(0, 16px, 0) scale(0.94); filter: blur(5px); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+@utility toast-in {
+  animation: toast-in 0.34s var(--ease-spring) both;
+}
+
+/* hover lift + press feedback shared by cards and chips */
+@utility lift {
+  transition:
+    transform 0.42s var(--ease-fluid),
+    box-shadow 0.42s var(--ease-fluid),
+    border-color 0.42s var(--ease-fluid),
+    background-color 0.42s var(--ease-fluid);
+  will-change: transform;
+}
+
+.lift:hover {
+  transform: translate3d(0, -3px, 0);
+  box-shadow:
+    0 22px 44px -26px rgb(0 0 0 / 0.9),
+    inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.lift:active {
+  transform: translate3d(0, -1px, 0) scale(0.995);
+  transition-duration: 0.12s;
+}
+
+/* liquid gradient trim for feature surfaces */
+@utility liquid-trim {
+  position: relative;
+  isolation: isolate;
+}
+
+.liquid-trim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.22), transparent 38%, rgb(232 163 61 / 0.24));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.5;
+  transition: opacity 0.4s var(--ease-fluid);
+}
+
+.liquid-trim:hover::after {
+  opacity: 0.95;
+}
+
+@utility accent-text {
+  color: var(--accent);
+}
+
+@utility hairline {
+  border-bottom: 1px solid #2a2621;
+}
+
+/* ---------- controls ---------- */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 1px;
+  background: rgb(236 231 221 / 0.14);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 13px;
+  width: 9px;
+  margin-top: -5px;
+  border-radius: 1px;
+  background: #ded7c9;
+  border: 1px solid #141210;
+}
+input[type="range"]::-moz-range-thumb {
+  height: 13px;
+  width: 9px;
+  border-radius: 1px;
+  background: #ded7c9;
+  border: 1px solid #141210;
+}
+input[type="range"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ---------- focus ---------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ---------- accessibility fallbacks ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    background: rgb(24 20 16 / 0.96);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .glass,
+  .glass-strong {
+    background: rgb(255 255 255 / 0.98);
+    border-color: currentColor;
+    color: #0a0a0a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .glass::before,
+  .glass-strong::before,
+  .view-in,
+  .pop-in,
+  .rise-in,
+  .toast-in,
+  .lift,
+  .lift:hover {
+    animation: none !important;
+    transform: none;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* the in-app "reduce motion" switch, mirrors the media query above */
+html.motion-calm body::before,
+html.motion-calm .glass::before,
+html.motion-calm .glass-strong::before {
+  animation: none !important;
+}
+html.motion-calm .view-in,
+html.motion-calm .pop-in,
+html.motion-calm .rise-in,
+html.motion-calm .toast-in {
+  animation: none !important;
+}
+html.motion-calm .lift,
+html.motion-calm .lift:hover,
+html.motion-calm .lift:active {
+  transform: none !important;
+  transition: none !important;
+}

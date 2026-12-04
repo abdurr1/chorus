@@ -1,0 +1,41 @@
+appId: com.chorus.studio
+productName: Chorus
+copyright: Copyright © 2026 Chorus Audio
+
+directories:
+  output: release
+
+files:
+  - dist/**/*
+  - electron/main.cjs
+  - electron/preload.cjs
+  - package.json
+  # everything the UI needs is bundled by Vite, so the prod node_modules are dead weight
+  - "!**/node_modules/**"
+
+asar: true
+compression: maximum
+removePackageScripts: true
+npmRebuild: false
+
+win:
+  executableName: Chorus
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Chorus
+  artifactName: Chorus-Setup-${version}.${ext}
+
+portable:
+  artifactName: Chorus-Portable-${version}.${ext}
+  unpackDirName: Chorus

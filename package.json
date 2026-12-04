@@ -1,0 +1,35 @@
+{
+  "name": "chorus-audio-router",
+  "productName": "Chorus",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Multi-device audio routing studio with per-device EQ, latency sync and a live voice changer.",
+  "author": "Chorus Audio",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "app": "npm run build && electron .",
+    "icon": "node scripts/make-icon.mjs",
+    "package:win": "npm run build && electron-builder --win --config electron-builder.yml",
+    "package:dir": "npm run build && electron-builder --win --dir --config electron-builder.yml"
+  },
+  "dependencies": {
+    "lucide-react": "^0.469.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "tailwindcss": "^4.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}
